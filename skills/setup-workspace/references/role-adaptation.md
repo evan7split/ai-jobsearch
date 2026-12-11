@@ -9,7 +9,7 @@ The shipped example is a Technical Program Manager (TPM). Everything role-specif
 | `title_exclusions` | Titles dropped before scoring (whole-word match) | scrum master, product marketing, software engineer | Titles that share your keywords but are not your job |
 | `scoring.title_match` + `title_miss_penalty` | Points for a title that looks like your role | "program manager" +8 | Your role words |
 | `scoring.level_words` | Seniority words that earn the level bonus | senior, staff, principal, director | Your ladder |
-| `scoring.domain_families` | Keyword groups with points; capped by `domain_cap` | silicon, npi, hw, data center | The skill areas your target jobs name |
+| `scoring.domain_families` | Keyword groups with points; capped by `domain_cap` | silicon, npi, hw, data center, security | The skill areas your target jobs name |
 | `scoring.negative_families` | Keyword groups that subtract | retail, advertising, clinical | Areas you do not want |
 | `scope_gate` | `in_phrases` and per-domain `out_phrases`/`title_out`: roles in the wrong sub-field are capped at Stretch / Watch however many keywords match | design-side VLSI, ML platforms | Sub-fields adjacent to yours that you are not targeting |
 | `skill_vocabulary` | The skills the ATS check and skill-gap report look for | NPI, ASIC, bring-up, Jira | The skills and tools your target postings ask for |

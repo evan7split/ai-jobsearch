@@ -76,6 +76,19 @@ class ScoreTests(WorkspaceCase):
                                    desc='Requirements: PCB stack-up, HDI, impedance control and panel utilization with fab vendors.'), c)
         self.assertEqual(pcb['scope'], 'out')
 
+    def test_platform_security_earns_domain_points(self):
+        # Lesson F2: product / platform security is a target domain, so it must score like one.
+        # IT security stays a negative family.
+        c = self.cfg()
+        r = score.score_row(dict(company='Fourth Coffee Systems', title='Senior Technical Program Manager, Platform Security',
+                                 location='Austin, TX', salary='', posted=DAY,
+                                 desc='Own the roadmap for secure boot, root of trust, attestation and FIPS 140-3 certification.'), c, DAY)
+        self.assertIn('security', r['why'])
+        it = score.score_row(dict(company='Fourth Coffee Systems', title='Senior Program Manager, Corporate IT Endpoint Security',
+                                  location='Austin, TX', salary='', posted=DAY, desc='Roll out endpoint agents across corporate IT.'), c, DAY)
+        self.assertNotIn('security', it['why'])
+        self.assertIn('neg:itsec', it['why'])
+
     def test_adjust_requires_reason_and_reports_misses(self):
         r = self.pipeline()
         f = os.path.join(r, 'scored.json')

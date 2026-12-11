@@ -13,7 +13,7 @@
 | `sources.*` search terms | The searches actually run | "Technical Program Manager {company}" |
 | `title_exclusions` | Titles dropped before scoring (whole-word match) | scrum master, product marketing |
 | `scoring.title_match`, `title_miss_penalty`, `level_words` | Points for a title that looks like your role and your seniority words | "program manager" +8 |
-| `scoring.domain_families` | Keyword groups with points (capped by `domain_cap`) | silicon, NPI, hardware, data center |
+| `scoring.domain_families` | Keyword groups with points (capped by `domain_cap`) | silicon, NPI, hardware, data center, platform security |
 | `scoring.negative_families` | Keyword groups that subtract | retail, advertising |
 | `scope_gate` | Adjacent sub-fields you are not targeting; roles in them are capped at Stretch / Watch | design-side VLSI, ML platforms |
 | `skill_vocabulary` | The skills the ATS check and gap report look for | NPI, ASIC, bring-up, Jira |
