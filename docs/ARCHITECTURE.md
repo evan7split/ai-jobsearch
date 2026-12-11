@@ -1,6 +1,6 @@
 # Architecture
 
-Status: implemented in v0.2.0 (tools and tests). The skills are written but not yet exercised in a live session; see `LIMITS.md`.
+Status: implemented in v0.2.0 (tools and tests), with the 0.3.0 fixes listed in `CHANGELOG.md`. Two of the seven skills have been run once in a live Claude Code session; see `LIMITS.md`.
 
 ## Principles
 

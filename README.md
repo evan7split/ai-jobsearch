@@ -6,7 +6,9 @@ It was built by one Technical Program Manager (TPM) for their own search and the
 
 [![tests](https://github.com/evan7split/ai-jobsearch/actions/workflows/tests.yml/badge.svg)](https://github.com/evan7split/ai-jobsearch/actions/workflows/tests.yml)
 
-> **Status: v0.2.0 plus lessons-learned fixes (0.3.0 in progress).** The command-line tools are tested (55 automated tests on fictional data), and GitHub Actions runs them on Python 3.8 through 3.13 on every push and pull request. The skills are mechanically checked against the tools (commands, flags, file references). The plugin was installed and the `setup-workspace` and `job-search` skills were run once in a live Claude Code session on 2026-12-11, with Indeed as the only source; the other skills and Cowork have **not yet been run live**. Read [Limits](docs/LIMITS.md) before you rely on it.
+> **Status: 0.3.0 (unreleased): v0.2.0 plus the lessons-learned fixes.** The command-line tools are tested (55 automated tests on fictional data), and GitHub Actions runs them on Python 3.8 through 3.13 on every push and pull request. The skills are mechanically checked against the tools (commands, flags, file references). The plugin was installed and the `setup-workspace` and `job-search` skills were run once in a live Claude Code session on 2026-12-11, with Indeed as the only source; the other skills and Cowork have **not yet been run live**. Read [Limits](docs/LIMITS.md) before you rely on it.
+
+**What went wrong and how it was fixed:** [Lessons learned and fix log](docs/LESSONS-LEARNED.md) covers the design holes found after the first release, how each was found, the before/after results, and what is still planned.
 
 ## What you get
 
@@ -48,6 +50,8 @@ Requirements in one line: Python 3.8+ for the tools; a Claude plan with Cowork o
 
 | Read | For |
 |---|---|
+| [LESSONS-LEARNED](docs/LESSONS-LEARNED.md) | Design holes found after v0.2.0, the fixes, and what is still planned |
+| [DEMO](docs/DEMO.md) | The five-minute demo on fictional data |
 | [INSTRUCTIONS](docs/INSTRUCTIONS.md) | Install, first run, the daily flow, troubleshooting |
 | [REQUIREMENTS](docs/REQUIREMENTS.md) | What the suite must do and what you must have |
 | [ASSUMPTIONS](docs/ASSUMPTIONS.md) | What it takes for granted (read before trusting a score) |
@@ -60,6 +64,7 @@ Requirements in one line: Python 3.8+ for the tools; a Claude plan with Cowork o
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | How the pieces fit |
 | [LIMITS](docs/LIMITS.md) | What it cannot do and what is untested |
 | [BUILD_PROCESS](docs/BUILD_PROCESS.md) | How this repo is built and how personal data is kept out of it |
+| [CHANGELOG](CHANGELOG.md) | What changed in each version |
 | [CONTRIBUTING](CONTRIBUTING.md) | Running the tests and the privacy scan |
 
 ## Responsibility
