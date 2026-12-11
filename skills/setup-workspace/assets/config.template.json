@@ -641,7 +641,7 @@
     },
     "title_out": {
       "VLSI / DFX / EDA / design-side": "\\bdfx\\b|\\bvlsi\\b|\\beda\\b|silicon ip|, architecture",
-      "AI-ML platform / model programs": "nemotron|genai|generative ai|quantum|\\bml\\b platform|machine learning|ai platform|ai & ml|ai and ml",
+      "AI-ML platform / model programs": "nemotron|genai|generative ai|quantum|(\\bml\\b|machine learning|\\bai\\b) (platform|infrastructure|engineer|model)(?!.*\\b(hardware|silicon|asic|chip|board)s?\\b)|ai & ml|ai and ml",
       "Manufacturing / PCB fab / supply": "\\bpcb\\b|sourcing|supply chain|product design",
       "Datacenter facilities / cluster deployment / IT ops": "at.?scale ai cluster|(?<!chip )engineering operations|it infra|facilit"
     },
