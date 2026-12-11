@@ -11,12 +11,15 @@ ai-jobsearch v0.2.0 shipped with tests that all passed, and it still ranked good
 | F1 | Scope gate threw out hardware NPI roles that work with ODM partners | P1 | Fixed | #1 / #2 |
 | F2 | Product and platform security roles earned no domain points | P1 | Fixed | #3 / #4 |
 | F3 | Title filter dropped AI / ML hardware roles by title alone | P1 | Fixed | #5 / #6 |
-| F4 | Proven only on fictional data; docs misstated CI status | P1 | In progress | #7 / #8 |
+| F4 | Proven only on fictional data; docs misstated CI status | P1 | In review | #7 / #8, #10 |
 | F5 | Domain weights unbalanced (storage/networking 5, silicon 12) | P2 | Planned | |
 | F6 | Config check misses conflicts between scope gate and domain keywords | P2 | Planned | |
 | F7 | Scores bunch at the cap, forcing a manual re-rank every run | P2 | Planned | |
 | F8 | Cannot run unattended: no fetch step, no schedule | P3 | Planned (design note) | |
 | F9 | Cannot confirm a posting is still open; scraper sign-in risk | P3 | Planned | |
+| F10 | Indeed rows arrive without descriptions or `jk=` ids | P2 (proposed) | Planned | |
+| F11 | Setup's home-location list was too narrow and dropped nearby cities | P2 (proposed) | Planned | |
+| F12 | Company-tier searches only run through Apify, so an Indeed-only run skips them | P3 (proposed) | Planned | |
 
 ## How the problems were found
 
@@ -69,7 +72,12 @@ The lesson for any rules-based ranking: **passing tests on fictional data does n
 - **Symptom:** the README said the skills had never run in a live session, and LIMITS said CI "has not run yet". In fact CI had been passing since 2026-10-28.
 - **Lesson:** status claims in docs drift unless something checks them. A CI badge reports itself; a sentence doesn't.
 - **Done:** CI badge, accurate test count and CI description (PR #8).
-- **Open:** one recorded live run of the job-search skill, after which LIMITS and the README status get updated.
+- **Live run (2026-12-11):** the owner installed the plugin in Claude Code and ran `setup-workspace` and `job-search` on a real search, Indeed only. Setup asked about gaps instead of guessing, and its config passed `check`. The search ran end to end: 11 rows, 6 filtered, 5 ranked, and a dashboard that displayed correctly in Chrome. The skill read 5 descriptions and made two reasoned score adjustments. LIMITS, INSTRUCTIONS and the README now say what was and wasn't exercised (PR #10).
+- **What the run found:**
+  - The install reported success on Claude Code 2.1.76 but the plugin failed to load. After updating to 2.1.341 it worked. The docs now give the exact commands and this finding, without claiming a minimum version nobody has tested.
+  - A test folder inside your own workspace picks up your own `CLAUDE.md`. The docs now say to test from a clean folder.
+  - Three source and setup problems, logged as F10 to F12 below.
+- **Lesson:** a live run is cheap compared with what it finds. Four of the problems above could not show up in tests on fictional data.
 
 ## Planned, with the reason for the order
 
@@ -78,3 +86,6 @@ The lesson for any rules-based ranking: **passing tests on fictional data does n
 - **F7 (P2): scores bunch at the cap.** This is documented in LIMITS. A tie-break (freshness, then title match) is cheap, but it changes the order users see, so it comes after F5.
 - **F8 (P3): unattended runs.** This needs a fetch step plus a scheduled job, which is a design change, not a fix. It's recorded as a design note so it isn't lost.
 - **F9 (P3): open-posting check and scraper sign-in.** Job pages often block fetching, so liveness stays a documented limit. A warning about scrapers that ask for a sign-in cookie goes into the setup instructions.
+- **F10 (P2, proposed): Indeed rows without descriptions or ids.** The Indeed connector returned shortened links without the `jk=` id and no description text. The skill's sanity check flagged the run as low confidence, which is the right call, but without the id the same posting can't be recognised on the next run. A fix is to fetch each posting's details by id where the connector allows it, and to say so in the dashboard footer when it can't.
+- **F11 (P2, proposed): home locations too narrow.** Setup wrote the Bay Area locations the user named, and the search then dropped Burlingame and Belmont. The skill noticed, added 17 cities and re-ran. Setup should offer the surrounding cities for a metro area up front instead of relying on the search to catch it.
+- **F12 (P3, proposed): tier searches need Apify.** The company-tier searches only run through the Apify sources. An Indeed-only run silently skips them. At minimum the run summary should say they were skipped; the run footer already lists the unavailable sources.
