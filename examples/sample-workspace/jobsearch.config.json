@@ -480,6 +480,20 @@
           "training cluster"
         ],
         "points": 4
+      },
+      "security": {
+        "keywords": [
+          "platform security",
+          "product security",
+          "hardware security",
+          "secure boot",
+          "root of trust",
+          "fips 140",
+          "cryptograph",
+          "trusted execution",
+          "attestation"
+        ],
+        "points": 10
       }
     },
     "domain_cap": 22,
