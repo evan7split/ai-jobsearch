@@ -167,4 +167,4 @@ class VersionConsistency(unittest.TestCase):
         self.assertEqual(meta['version'], __version__)
         self.assertEqual(meta['name'], 'ai-jobsearch')
         self.assertEqual(market['plugins'][0]['name'], meta['name'])
-        self.assertIn('0.2.0', read(os.path.join(ROOT, 'CHANGELOG.md')).split('\n')[2])
+        self.assertIn(__version__, read(os.path.join(ROOT, 'CHANGELOG.md')).split('\n')[2])

@@ -26,7 +26,7 @@ Open the dashboard it prints. Everything in it is fictional. [DEMO](DEMO.md) exp
 **Cowork:** build the package and add it as a plugin.
 
 ```
-python tools/build_plugin.py          # writes dist/ai-jobsearch-0.2.0.plugin
+python tools/build_plugin.py          # writes dist/ai-jobsearch-0.3.0.plugin
 ```
 
 Install the `.plugin` file through the plugins screen of the desktop app, or download it from the repository's Releases page when a release exists.
