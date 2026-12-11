@@ -9,7 +9,7 @@ Read this before you rely on the suite.
 | The skills (`SKILL.md` files) in a live Cowork session | Written and reviewed; the plugin has **not been installed and run end to end**. The tools they call are tested. |
 | Claude Code | Same skill format, **not tried**. Marketplace and install commands may need adjusting. |
 | Live connectors (Apify, Indeed) | Not exercised by the tests, which use fictional rows. Actors and their fields change; confirm schemas before use. |
-| Python versions | Run on Python 3.10 and 3.13. Written to avoid syntax newer than 3.8; `.github/workflows/tests.yml` runs 3.8 to 3.13 on GitHub, but that workflow has not run yet. |
+| Python versions | `.github/workflows/tests.yml` runs the suite on Python 3.8 to 3.13 on GitHub for every push and pull request; it has passed on every run since 2026-10-28. |
 | Windows paths with spaces or non-ASCII names | Not specially tested |
 | Very large result sets (thousands of rows) | Not tested for speed |
 
