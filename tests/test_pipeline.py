@@ -64,6 +64,18 @@ class ScoreTests(WorkspaceCase):
         silicon = [x for x in self.load(r, 'scored.json') if x['company'] == 'Contoso Semiconductor'][0]
         self.assertEqual(silicon['scope'], 'in')
 
+    def test_scope_gate_keeps_npi_with_odm_partners(self):
+        # Lesson F1: ODM / contract-manufacturer NPI work is in scope for a hardware TPM.
+        # Only PCB fab / board-layout work stays out of scope.
+        c = self.cfg()
+        npi = score.scope_row(dict(title='Senior Technical Program Manager, Hardware Manufacturing NPI',
+                                   desc='Requirements: drive NPI with ODM and contract manufacturer partners from build to '
+                                        'mass production; own production ramp readiness, BOM changes and qualification.'), c)
+        self.assertEqual(npi['scope'], 'in', npi['scope_reason'])
+        pcb = score.scope_row(dict(title='PCB Program Manager',
+                                   desc='Requirements: PCB stack-up, HDI, impedance control and panel utilization with fab vendors.'), c)
+        self.assertEqual(pcb['scope'], 'out')
+
     def test_adjust_requires_reason_and_reports_misses(self):
         r = self.pipeline()
         f = os.path.join(r, 'scored.json')
