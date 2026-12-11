@@ -4,7 +4,9 @@ A guarded, AI-assisted job-search workflow for [Claude](https://claude.com) (Cow
 
 It was built by one Technical Program Manager (TPM) for their own search and then generalised. **TPM is the worked example, not a requirement.** If you are a data science engineer, a product manager or anything else, you replace the role-specific sections of one config file and five short text files. See [Adapting to another role](docs/ADAPTING.md).
 
-> **Status: v0.2.0, early.** The command-line tools are tested (52 automated tests on fictional data). CI runs them on Python 3.8 through 3.13; the local run was on Python 3.10. The skills are mechanically checked against the tools (commands, flags, file references) but have **not yet been run in a live Cowork or Claude Code session**, and the plugin has not been installed. Read [Limits](docs/LIMITS.md) before you rely on it.
+[![tests](https://github.com/evan7split/ai-jobsearch/actions/workflows/tests.yml/badge.svg)](https://github.com/evan7split/ai-jobsearch/actions/workflows/tests.yml)
+
+> **Status: v0.2.0 plus lessons-learned fixes (0.3.0 in progress).** The command-line tools are tested (55 automated tests on fictional data), and GitHub Actions runs them on Python 3.8 through 3.13 on every push and pull request. The skills are mechanically checked against the tools (commands, flags, file references) but have **not yet been run in a live Cowork or Claude Code session**, and the plugin has not been installed. Read [Limits](docs/LIMITS.md) before you rely on it.
 
 ## What you get
 
