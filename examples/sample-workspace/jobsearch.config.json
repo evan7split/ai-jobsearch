@@ -622,13 +622,8 @@
         "\\bhdi\\b",
         "impedance",
         "panel utilization",
-        "contract manufactur",
         "factory network",
-        "mass production",
-        "production ramp",
-        "\\bdfm\\b",
-        "bill of materials",
-        "\\bbom\\b"
+        "\\bdfm\\b"
       ],
       "Datacenter facilities / cluster deployment / IT ops": [
         "power, cooling",
@@ -647,7 +642,7 @@
     "title_out": {
       "VLSI / DFX / EDA / design-side": "\\bdfx\\b|\\bvlsi\\b|\\beda\\b|silicon ip|, architecture",
       "AI-ML platform / model programs": "nemotron|genai|generative ai|quantum|\\bml\\b platform|machine learning|ai platform|ai & ml|ai and ml",
-      "Manufacturing / PCB fab / supply": "\\bpcb\\b|manufactur|sourcing|supply chain|product design",
+      "Manufacturing / PCB fab / supply": "\\bpcb\\b|sourcing|supply chain|product design",
       "Datacenter facilities / cluster deployment / IT ops": "at.?scale ai cluster|(?<!chip )engineering operations|it infra|facilit"
     },
     "rule": "A role is OUT when >=2 distinct out-signals in one domain AND more out-signals than in-signals; OUT roles are capped at Stretch/Watch."
