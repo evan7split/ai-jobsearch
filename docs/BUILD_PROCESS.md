@@ -17,6 +17,8 @@ The privacy gate (section 2) is a hard stop: nothing is released until it passes
 | 8 | Verification | Privacy scan, end-to-end run of every skill and tool, independent review pass | Section 3 checklist all ticked |
 | 9 | Package | Git-ready folder, MANIFEST, release notes | Owner reviews the manifest and diff |
 
+Since 0.2.0: the CI matrix has run on every push and pull request since 2026-10-28, and the first live Claude Code run happened on 2026-12-11. Current state is in [LIMITS](LIMITS.md); the fixes are in [LESSONS-LEARNED](LESSONS-LEARNED.md).
+
 Files are created, never copied wholesale from a working folder. The repo is assembled from the
 generic plugin, rewritten skills, ported tools and a fictional sample workspace (see 2.1).
 
