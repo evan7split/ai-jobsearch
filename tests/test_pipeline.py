@@ -90,6 +90,16 @@ class ScoreTests(WorkspaceCase):
         self.dump(adj, [{'company': 'Contoso', 'title_contains': 'Bring-up', 'delta': 1}])
         self.assertEqual(self.cli('adjust', f, adj)[0], 2, 'an adjustment without a reason is refused')
 
+    def test_ai_hardware_titles_pass_the_title_filter(self):
+        # Lesson F3: "AI" or "machine learning" in a hardware title is not an ML-platform role.
+        c = self.cfg()
+        hw = score.scope_row(dict(title='Senior Technical Program Manager, Machine Learning Hardware',
+                                  desc='Requirements: NPI for inference accelerator silicon.'), c)
+        self.assertEqual(hw['scope'], 'in', hw['scope_reason'])
+        ml = score.scope_row(dict(title='Senior Technical Program Manager, ML Platform',
+                                  desc='Requirements: run model training and model serving releases; LLM fine-tuning pipelines.'), c)
+        self.assertEqual(ml['scope'], 'out')
+
 
 class LivenessTests(WorkspaceCase):
     def test_closed_and_expired_postings_leave_the_list(self):
