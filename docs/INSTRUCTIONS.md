@@ -31,11 +31,24 @@ python tools/build_plugin.py          # writes dist/ai-jobsearch-0.2.0.plugin
 
 Install the `.plugin` file through the plugins screen of the desktop app, or download it from the repository's Releases page when a release exists.
 
-**Claude Code:** add this repository as a plugin marketplace and install `ai-jobsearch` from it (see Claude Code's plugin documentation for the current commands; the manifest is `.claude-plugin/marketplace.json`). Or copy the `skills/` folders into your skills directory and keep the repo cloned so the skills can find `jobsearch/`.
+**Claude Code:** run these two commands in a terminal (PowerShell, bash), not inside a Claude Code session:
+
+```
+claude plugin marketplace add evan7split/ai-jobsearch
+claude plugin install ai-jobsearch@ai-jobsearch
+```
+
+Check it worked with `claude plugin details ai-jobsearch@ai-jobsearch`; it should list 7 skills. Commands that start with `/` (such as `/plugin`) go inside a Claude Code session; commands that start with `claude` go in the terminal.
+
+Use a current Claude Code. On 2026-12-11 the install reported success on version 2.1.76 but the plugin failed to load ("Plugin ai-jobsearch not found in marketplace ai-jobsearch"); after updating to 2.1.341 and repeating the two commands it loaded. The exact minimum version is not known. If you updated, remove and add again: `claude plugin uninstall ai-jobsearch@ai-jobsearch`, then the two commands above.
+
+Run the suite from a fresh folder that is not inside another project. Claude Code reads every `CLAUDE.md` in the folders above where it starts, so a test folder inside your own workspace picks up your own instructions.
+
+You can also copy the `skills/` folders into your skills directory and keep the repo cloned so the skills can find `jobsearch/`.
 
 The skills call the tools as `python3 <plugin root>/jobsearch <command>` where `<plugin root>` is the folder that contains `skills/`. If `${CLAUDE_PLUGIN_ROOT}` is set they use it; otherwise they find the folder from the skill's own location. If a skill cannot find the tools it says so and stops.
 
-> The plugin has not yet been installed or run in a live session; see [LIMITS](LIMITS.md). If an install or a skill fails, copy the exact error into an issue.
+> The Claude Code install and the `setup-workspace` and `job-search` skills have been run once live (2026-12-11, Indeed only); Cowork has not. See [LIMITS](LIMITS.md). If an install or a skill fails, copy the exact error into an issue.
 
 ## 3. First run
 

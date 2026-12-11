@@ -6,7 +6,7 @@ It was built by one Technical Program Manager (TPM) for their own search and the
 
 [![tests](https://github.com/evan7split/ai-jobsearch/actions/workflows/tests.yml/badge.svg)](https://github.com/evan7split/ai-jobsearch/actions/workflows/tests.yml)
 
-> **Status: v0.2.0 plus lessons-learned fixes (0.3.0 in progress).** The command-line tools are tested (55 automated tests on fictional data), and GitHub Actions runs them on Python 3.8 through 3.13 on every push and pull request. The skills are mechanically checked against the tools (commands, flags, file references) but have **not yet been run in a live Cowork or Claude Code session**, and the plugin has not been installed. Read [Limits](docs/LIMITS.md) before you rely on it.
+> **Status: v0.2.0 plus lessons-learned fixes (0.3.0 in progress).** The command-line tools are tested (55 automated tests on fictional data), and GitHub Actions runs them on Python 3.8 through 3.13 on every push and pull request. The skills are mechanically checked against the tools (commands, flags, file references). The plugin was installed and the `setup-workspace` and `job-search` skills were run once in a live Claude Code session on 2026-12-11, with Indeed as the only source; the other skills and Cowork have **not yet been run live**. Read [Limits](docs/LIMITS.md) before you rely on it.
 
 ## What you get
 

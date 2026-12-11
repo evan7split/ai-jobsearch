@@ -6,9 +6,10 @@ Read this before you rely on the suite.
 
 | Item | Status |
 |---|---|
-| The skills (`SKILL.md` files) in a live Cowork session | Written and reviewed; the plugin has **not been installed and run end to end**. The tools they call are tested. |
-| Claude Code | Same skill format, **not tried**. Marketplace and install commands may need adjusting. |
-| Live connectors (Apify, Indeed) | Not exercised by the tests, which use fictional rows. Actors and their fields change; confirm schemas before use. |
+| The skills in Claude Code | **Run once live** on 2026-12-11 (Claude Code 2.1.341, Haiku 5.5, Windows): the plugin installed from this repository, `setup-workspace` wrote a config that passed `check`, and `job-search` ran end to end and built a dashboard. The dashboard opened and displayed correctly in Chrome (5 results, 6 filtered out, tabs and filters shown). The other five skills (tailoring, applying, tracking and the rest) have not been run live. |
+| The skills in Cowork | **Not tried.** The tools they call are tested. |
+| Claude Code install | Failed to load on Claude Code 2.1.76 and worked on 2.1.341. The exact minimum version is not known; see [INSTRUCTIONS](INSTRUCTIONS.md#2-install). |
+| Live connectors | **Indeed:** used in the 2026-12-11 run. It returned 11 rows without description text and with shortened links that lack the `jk=` id. The run read 5 of the 11 descriptions separately, and it cannot recognise the same posting across runs without the id. **Apify (LinkedIn, Glassdoor, Dice):** not connected in that run, so not exercised, and the company-tier searches did not run. Actors and their fields change; confirm schemas before use. |
 | Python versions | `.github/workflows/tests.yml` runs the suite on Python 3.8 to 3.13 on GitHub for every push and pull request; it has passed on every run since 2026-10-28. |
 | Windows paths with spaces or non-ASCII names | Not specially tested |
 | Very large result sets (thousands of rows) | Not tested for speed |
